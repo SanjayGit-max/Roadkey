@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RoadKey – Car & Bike Rentals</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f0;--surf:#fff;--ink:#14201b;--mute:#5a6b63;--green:#0e4d3a;--onGreen:#fff;--plate:#ffc72c;--line:#d5ded9;--err:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1612;--surf:#16231d;--ink:#eaf2ee;--mute:#9db0a7;--green:#1b7a5c;--line:#2a3d34;--err:#ff8a80}}
+:root[data-theme="dark"]{--bg:#0d1612;--surf:#16231d;--ink:#eaf2ee;--mute:#9db0a7;--green:#1b7a5c;--line:#2a3d34;--err:#ff8a80}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;max-width:1200px;margin:auto}
+.logo{font:700 26px "Barlow Condensed",sans-serif;display:flex;gap:8px;align-items:center}
+.logo i{background:var(--plate);color:#14201b;font-style:normal;padding:0 8px;border-radius:4px}
+nav a{color:var(--ink);text-decoration:none;margin-left:18px;font-weight:500}
+.hero{background:var(--green);color:var(--onGreen);padding:48px 5vw 90px}
+.hero>div{max-width:1200px;margin:auto}
+.hero h1{font-size:clamp(44px,9vw,92px);max-width:760px}
+.hero p{max-width:520px;opacity:.9;font-size:18px;margin:14px 0 0}
+.search{background:var(--surf);color:var(--ink);max-width:1200px;margin:-52px auto 0;border-radius:12px;padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;box-shadow:0 8px 30px rgba(0,0,0,.18);position:relative;margin-left:5vw;margin-right:5vw}
+@media(min-width:1100px){.search{margin-left:auto;margin-right:auto}}
+label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px;font-weight:600}
+input,select{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+:focus-visible{outline:3px solid var(--plate);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--plate);color:#14201b;border:0;border-radius:8px;padding:12px 18px;font-weight:600;align-self:end}
+.btn:hover{filter:brightness(.95)}
+main{max-width:1200px;margin:auto;padding:44px 5vw}
+.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:20px}
+.bar h2{font-size:38px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1.5px solid var(--line);background:var(--surf);color:var(--ink);padding:8px 16px;border-radius:99px;font-weight:500}
+.tab[aria-pressed=true]{background:var(--green);color:var(--onGreen);border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pic{height:130px;display:grid;place-items:center;font-size:64px;position:relative}
+.plate{position:absolute;left:10px;bottom:10px;background:var(--plate);color:#14201b;font:700 14px "Barlow Condensed",sans-serif;letter-spacing:.06em;padding:2px 8px;border-radius:4px;border:1.5px solid #14201b}
+.body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h3{font-size:24px}
+.specs{display:flex;flex-wrap:wrap;gap:6px;color:var(--mute);font-size:14px}
+.specs span{background:var(--bg);padding:2px 8px;border-radius:6px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
+.price{font:700 28px "Barlow Condensed",sans-serif}.price small{font:400 14px Barlow;color:var(--mute)}
+.card .btn{padding:9px 16px}
+.empty{padding:40px;text-align:center;color:var(--mute);grid-column:1/-1}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:56px}
+.steps h3{font-size:26px;margin-bottom:6px}.steps p{margin:0;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:24px 5vw;text-align:center;color:var(--mute);font-size:14px}
+dialog{border:0;border-radius:14px;padding:0;width:min(440px,92vw);background:var(--surf);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dlg{padding:22px;display:grid;gap:12px}
+.dlg h3{font-size:30px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sum{background:var(--bg);border-radius:8px;padding:12px;display:flex;justify-content:space-between;font-weight:600}
+.err{color:var(--err);font-size:14px;min-height:20px;margin:0}
+.ghost{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:8px;padding:12px 18px}
+.acts{display:flex;gap:10px;justify-content:flex-end}
+.ok{text-align:center;padding:10px 0}.ok .big{font-size:48px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#0e4d3a,#082d20)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#ffc72c 0 40px,transparent 40px 80px);animation:road 2s linear infinite}
+@keyframes road{to{background-position:-80px 0}}
+@media(prefers-reduced-motion:reduce){.hero::after{animation:none}}
+.stats{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:28px}.stats b{display:block;font:700 32px "Barlow Condensed",sans-serif;color:#ffc72c}.stats span{font-size:14px;opacity:.85}
+.card{transition:transform .15s,box-shadow .15s}.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.rate{font-size:14px;font-weight:600}.rate span{color:var(--mute);font-weight:400}
+.badge{position:absolute;top:10px;right:10px;background:#14201b;color:#ffc72c;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px}
+.acts2{display:flex;gap:6px}.ghost.sm{padding:9px 12px}
+dialog{max-height:90vh}.pic.lg{height:150px;border-radius:10px;font-size:80px}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:15px}.dl dt{color:var(--mute)}.dl dd{margin:0;font-weight:600}
+.chk{display:flex;gap:8px;align-items:center;color:var(--ink);font-weight:500;margin:0}.chk input{width:auto}
+.note{font-size:13px;color:var(--mute);margin:0}
+section h2{font-size:38px;margin:56px 0 18px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.g4>div{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:18px}.g4 b{font-size:28px}.g4 h3{font-size:24px;margin:6px 0}.g4 p{margin:0;color:var(--mute);font-size:15px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+blockquote{margin:0;background:var(--surf);border-left:6px solid var(--plate);border-radius:10px;padding:16px}blockquote cite{display:block;margin-top:10px;color:var(--mute);font-size:14px;font-style:normal}
+details{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}summary{font-weight:600;cursor:pointer}details p{margin:8px 0 0;color:var(--mute)}
+footer{text-align:left}.fg{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}.fg h3{font-size:22px;color:var(--ink);margin-bottom:6px}.fg p{margin:0 0 4px}.copy{max-width:1200px;margin:22px auto 0;font-size:13px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes drive{from{transform:translateX(-120px)}to{transform:translateX(calc(100vw + 120px))}}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shine{from{background-position:200% 0}to{background-position:-100% 0}}
+@keyframes dlg{from{opacity:0;transform:translateY(20px) scale(.96)}}
+@keyframes fade{from{opacity:0}}
+.hero::after{bottom:58px}
+.hero>.car{position:absolute;bottom:58px;left:0;margin:0;max-width:none;font-size:44px;line-height:1;z-index:1;animation:drive 9s linear infinite}
+.hero h1{animation:rise .7s both}.hero p{animation:rise .7s .15s both}.stats{animation:rise .7s .3s both}
+.card.in{animation:rise .5s both;animation-delay:calc(var(--i)*70ms)}
+.pic{transition:font-size .2s}.card:hover .pic{font-size:74px}
+.plate{background:linear-gradient(110deg,#ffc72c 40%,#fff3b0 50%,#ffc72c 60%);background-size:200% 100%}.card:hover .plate{animation:shine 1s}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}.rv.on{opacity:1;transform:none}
+dialog[open]{animation:dlg .25s}dialog::backdrop{animation:fade .25s}
+.ok .big{display:inline-block;animation:pop .5s}
+.btn,.ghost,.tab{transition:transform .1s,filter .15s,background .2s}.btn:active,.ghost:active,.tab:active{transform:scale(.95)}
+.g4 b{display:inline-block}.g4>div:hover b{animation:bob .6s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero>.car{display:none}}
+header{flex-wrap:wrap;gap:10px 24px}
+nav{display:flex;gap:6px 22px}nav a{margin-left:0;white-space:nowrap;padding:6px 0}
+@media(max-width:640px){header{flex-direction:column;align-items:flex-start;gap:8px}nav{width:100%;overflow-x:auto;border-top:1px solid var(--line);padding-top:6px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><i>RK</i> RoadKey</div>
+  <nav><a href="#fleet">Vehicles</a><a href="#how">How it works</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></nav>
+</header>
+
+<section class="hero"><div class="car" aria-hidden="true"><span style="display:inline-block;transform:scaleX(-1)">🚗</span></div><div>
+  <h1>Pick it up. Ride it out. Drop it back.</h1>
+  <p>Self-drive cars and bikes across Tamil Nadu and Karnataka. Fuel-ready, insured, and booked in under a minute.</p>
+  <div class="stats"><div><b>10</b><span>cars and bikes</span></div><div><b>5</b><span>cities</span></div><div><b>24×7</b><span>roadside help</span></div><div><b>4.7★</b><span>average rating</span></div></div>
+</div></section>
+
+<form class="search" id="search" onsubmit="return false">
+  <div><label for="city">City</label>
+    <select id="city"><option value="">All cities</option><option>Chennai</option><option>Kanchipuram</option><option>Chengalpattu</option><option>Coimbatore</option><option>Bengaluru</option></select></div>
+  <div><label for="from">Pickup date</label><input type="date" id="from"></div>
+  <div><label for="to">Return date</label><input type="date" id="to"></div>
+  <button class="btn" id="go">Show vehicles</button>
+</form>
+
+<main id="fleet">
+  <div class="bar">
+    <h2>Available vehicles</h2>
+    <div class="tabs" id="tabs">
+      <button class="tab" data-t="all" aria-pressed="true">All</button>
+      <button class="tab" data-t="Car" aria-pressed="false">Cars</button>
+      <button class="tab" data-t="Bike" aria-pressed="false">Bikes</button>
+    </div>
+    <div><label for="sort">Sort by</label>
+      <select id="sort"><option value="p">Price: low to high</option><option value="d">Price: high to low</option><option value="n">Name</option></select></div>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <div class="steps" id="how">
+    <div><h3>1. Choose</h3><p>Filter by city, dates, and vehicle type. Prices are per day with no hidden fees.</p></div>
+    <div><h3>2. Book</h3><p>Enter your name and phone number. We hold the vehicle and confirm by call.</p></div>
+    <div><h3>3. Ride</h3><p>Show your driving licence and ID at pickup, then take the keys.</p></div>
+  </div>
+<section><h2>Every rental includes</h2><div class="g4">
+<div><b>🛡️</b><h3>Insurance</h3><p>Third-party cover on every trip, with optional damage cover at checkout.</p></div>
+<div><b>🛠️</b><h3>Roadside help</h3><p>24×7 breakdown support and a replacement vehicle within the city.</p></div>
+<div><b>⛽</b><h3>Clear fuel policy</h3><p>Pick up full, return full. No surprise refuelling charges.</p></div>
+<div><b>🧾</b><h3>Honest pricing</h3><p>Daily rate, deposit and extra-km charges are shown before you book.</p></div></div></section>
+<section id="reviews"><h2>What riders say</h2><div class="g3">
+<blockquote>The Creta was spotless and the pickup took five minutes. Perfect for our Coimbatore trip.<cite>Priya R., Chennai</cite></blockquote>
+<blockquote>Rented the Classic 350 for a weekend ride. Helmet included and the price matched what I saw online.<cite>Karthik M., Bengaluru</cite></blockquote>
+<blockquote>Booked the Nexon EV for city use. Charged and ready, and support answered when I called.<cite>Meena S., Kanchipuram</cite></blockquote></div></section>
+<section id="faq"><h2>Before you book</h2>
+<details><summary>What documents do I need?</summary><p>A valid driving licence for the vehicle type and one government photo ID. Bring both originals at pickup.</p></details>
+<details><summary>How does the deposit work?</summary><p>You pay a refundable deposit at pickup. It is returned when the vehicle comes back undamaged and with the right fuel level.</p></details>
+<details><summary>Can I cancel?</summary><p>Yes. Cancel up to 24 hours before pickup for a full refund.</p></details>
+<details><summary>What if I exceed the daily distance?</summary><p>Extra kilometres are charged at ₹9/km for cars and ₹4/km for bikes. The limit is listed on each vehicle.</p></details>
+<details><summary>Can I pick up in one city and return in another?</summary><p>One-way rentals are not available yet. Return the vehicle to the pickup city.</p></details></section>
+</main>
+<footer><div class="fg"><div><h3>RoadKey</h3><p>Self-drive cars and bikes, booked in a minute.</p></div><div><h3>Cities</h3><p>Chennai, Kanchipuram, Chengalpattu, Coimbatore, Bengaluru</p></div><div><h3>Pickup rules</h3><p>Driving licence and government ID required. Minimum age 21 for cars, 18 for bikes.</p></div></div><div class="copy">Sample listings, prices and reviews for demonstration.</div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dlg" id="dbody"></div></dialog>
+
+<script>
+const V=[
+{n:"Hyundai Creta",t:"Car",p:2800,e:"🚙",c:"#cfe3da",s:["SUV","5 seats","Diesel","Manual"],city:["Chennai","Bengaluru"]},
+{n:"Maruti Swift",t:"Car",p:1600,e:"🚗",c:"#f6dcc8",s:["Hatchback","5 seats","Petrol","Manual"],city:["Chennai","Kanchipuram","Chengalpattu","Coimbatore"]},
+{n:"Toyota Innova",t:"Car",p:3500,e:"🚐",c:"#d9d6ee",s:["MPV","7 seats","Diesel","Manual"],city:["Chennai","Coimbatore","Bengaluru"]},
+{n:"Mahindra Thar",t:"Car",p:3200,e:"🚙",c:"#f2d5d0",s:["4x4","4 seats","Diesel","Manual"],city:["Bengaluru","Coimbatore"]},
+{n:"Tata Nexon EV",t:"Car",p:2600,e:"🚘",c:"#cde5ee",s:["Electric","5 seats","Auto","300 km range"],city:["Chennai","Bengaluru","Kanchipuram"]},
+{n:"Royal Enfield Classic 350",t:"Bike",p:900,e:"🏍️",c:"#e8dfc3",s:["350 cc","Cruiser","Petrol","2 riders"],city:["Chennai","Kanchipuram","Chengalpattu","Coimbatore","Bengaluru"]},
+{n:"Honda Activa",t:"Bike",p:400,e:"🛵",c:"#f3e3ee",s:["110 cc","Scooter","Petrol","Auto"],city:["Chennai","Kanchipuram","Chengalpattu","Coimbatore","Bengaluru"]},
+{n:"KTM Duke 250",t:"Bike",p:1100,e:"🏍️",c:"#f7e0c0",s:["250 cc","Sport","Petrol","2 riders"],city:["Chennai","Bengaluru"]},
+{n:"TVS Apache RTR 160",t:"Bike",p:700,e:"🏍️",c:"#d5e5f3",s:["160 cc","Commuter","Petrol","2 riders"],city:["Chennai","Chengalpattu","Coimbatore"]},
+{n:"Ola S1 Pro",t:"Bike",p:500,e:"🛵",c:"#d3ecd9",s:["Electric","Scooter","Auto","120 km range"],city:["Chennai","Bengaluru","Kanchipuram"]}
+];
+const X=[[4.8,214,10000,250,"18 km/l","Sunroof,Rear camera,Bluetooth,Cruise control"],[4.6,320,5000,250,"22 km/l","Bluetooth,Power windows,ABS"],[4.7,168,12000,300,"14 km/l","7 seats,Dual AC,Large boot"],[4.9,142,15000,250,"15 km/l","4x4,Soft top,Touchscreen"],[4.7,97,10000,200,"300 km range","Fast charging,Sunroof,Silent drive"],[4.8,402,5000,150,"35 km/l","Saddle bags,Helmet included,ABS"],[4.5,510,2000,120,"50 km/l","Storage box,Helmet included,Easy ride"],[4.7,188,5000,150,"30 km/l","Quickshifter,Helmet included,ABS"],[4.6,226,3000,150,"40 km/l","Helmet included,Digital console,ABS"],[4.6,134,3000,100,"120 km range","Reverse mode,Helmet included,Touchscreen"]];
+V.forEach((v,i)=>Object.assign(v,{r:X[i][0],tr:X[i][1],dep:X[i][2],km:X[i][3],mi:X[i][4],f:X[i][5].split(",")}));
+const $=s=>document.querySelector(s);
+const iso=d=>d.toISOString().slice(0,10);
+const today=new Date(),d1=new Date(today.getTime()+864e5),d2=new Date(today.getTime()+3*864e5);
+$('#from').min=$('#to').min=iso(today);$('#from').value=iso(d1);$('#to').value=iso(d2);
+const codes={Chennai:"TN 09",Kanchipuram:"TN 21",Chengalpattu:"TN 19",Coimbatore:"TN 38",Bengaluru:"KA 01"};
+const inr=n=>"₹"+n.toLocaleString("en-IN");
+let type="all";
+function days(){const a=new Date($('#from').value),b=new Date($('#to').value);return Math.round((b-a)/864e5)}
+function render(){
+  const city=$('#city').value,sort=$('#sort').value;
+  let list=V.filter(v=>(type==="all"||v.t===type)&&(!city||v.city.includes(city)));
+  list.sort((a,b)=>sort==="p"?a.p-b.p:sort==="d"?b.p-a.p:a.n.localeCompare(b.n));
+  $('#grid').innerHTML=list.length?list.map((v,i)=>`<article class="card in" style="--i:${i}">
+   <div class="pic" style="background:${v.c}" aria-hidden="true">${v.e}${v.r>=4.8?'<span class="badge">Top rated</span>':''}<span class="plate">${codes[city||v.city[0]]} ${v.t==="Car"?"CAR":"BIKE"}</span></div>
+   <div class="body"><h3>${v.n}</h3><div class="rate">★ ${v.r} <span>${v.tr} trips · ${v.km} km/day</span></div><div class="specs">${v.s.map(x=>`<span>${x}</span>`).join("")}</div>
+   <div class="row"><div class="price">${inr(v.p)}<small> / day</small></div><span class="acts2"><button class="ghost sm" data-d="${v.n}">Details</button><button class="btn" data-n="${v.n}">Book now</button></span></div></div></article>`).join("")
+   :`<p class="empty">No vehicles match these filters. Try another city or vehicle type.</p>`;
+}
+$('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;type=b.dataset.t;
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
+$('#sort').onchange=$('#city').onchange=render;
+$('#go').onclick=()=>{render();$('#fleet').scrollIntoView({behavior:"smooth"})};
+$('#from').onchange=()=>{if($('#to').value<=$('#from').value){const n=new Date($('#from').value);n.setDate(n.getDate()+1);$('#to').value=iso(n)}};
+
+$('#grid').onclick=e=>{const b=e.target.closest('[data-n],[data-d]');if(!b)return;const v=V.find(x=>x.n===(b.dataset.n||b.dataset.d));b.dataset.d?openDetails(v):openBook(v)};
+document.querySelectorAll('.stats b').forEach(b=>{const t=b.textContent,m=t.match(/^[\d.]+/);if(!m)return;const end=parseFloat(m[0]),dec=m[0].includes('.')?1:0,suf=t.slice(m[0].length),t0=performance.now();
+  const step=n=>{const k=Math.min(1,(n-t0)/1200);b.textContent=(end*(1-Math.pow(1-k,3))).toFixed(dec)+suf;if(k<1)requestAnimationFrame(step)};
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(step)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);setTimeout(()=>e.target.style.transitionDelay='',900)}}),{threshold:.15});
+document.querySelectorAll('.steps>div,.g4>div,blockquote,details').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+function openDetails(v){
+  $('#dbody').innerHTML=`<div class="pic lg" style="background:${v.c}" aria-hidden="true">${v.e}</div><h3 id="dt">${v.n}</h3>
+  <div class="rate">★ ${v.r} <span>${v.tr} trips</span></div>
+  <dl class="dl"><dt>Daily rate</dt><dd>${inr(v.p)}</dd><dt>Deposit</dt><dd>${inr(v.dep)}, refundable</dd><dt>Distance</dt><dd>${v.km} km/day, then ₹${v.t==="Car"?9:4}/km</dd><dt>Mileage</dt><dd>${v.mi}</dd><dt>Fuel policy</dt><dd>${v.mi.includes("range")?"Return with similar charge":"Return with same fuel level"}</dd><dt>Available in</dt><dd>${v.city.join(", ")}</dd></dl>
+  <div class="specs">${v.s.concat(v.f).map(x=>`<span>${x}</span>`).join("")}</div>
+  <div class="acts"><button class="ghost" id="cx">Close</button><button class="btn" id="bk">Book now</button></div>`;
+  $('#cx').onclick=()=>$('#dlg').close();$('#bk').onclick=()=>openBook(v);
+  if(!$('#dlg').open)$('#dlg').showModal();
+}
+function openBook(v){
+  const n=days();
+  $('#dbody').innerHTML=`<h3 id="dt">Book ${v.n}</h3>
+  <div class="two"><div><label for="bf">Pickup</label><input type="date" id="bf" value="${$('#from').value}" min="${iso(today)}"></div>
+  <div><label for="bt">Return</label><input type="date" id="bt" value="${$('#to').value}" min="${iso(today)}"></div></div>
+  <div><label for="bn">Full name</label><input id="bn" autocomplete="name"></div>
+  <div><label for="bp">Phone number</label><input id="bp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile"></div>
+  <label class="chk"><input type="checkbox" id="ins"> Damage cover, ₹250/day</label>
+  <div class="sum"><span id="dd"></span><span id="tot"></span></div>
+  <p class="note">Refundable deposit of ${inr(v.dep)} is collected at pickup. Free cancellation up to 24 hours before.</p>
+  <p class="err" id="err" role="alert"></p>
+  <div class="acts"><button class="ghost" id="cx">Cancel</button><button class="btn" id="ok">Confirm booking</button></div>`;
+  const upd=()=>{const a=new Date($('#bf').value),b=new Date($('#bt').value),k=Math.round((b-a)/864e5);
+    const r=v.p+($('#ins').checked?250:0);$('#dd').textContent=k>0?`${k} day${k>1?"s":""} × ${inr(r)}`:"Select valid dates";$('#tot').textContent=k>0?inr(k*r):"–";return k};
+  upd();$('#bf').onchange=$('#bt').onchange=$('#ins').onchange=upd;
+  $('#cx').onclick=()=>$('#dlg').close();
+  $('#ok').onclick=()=>{const k=upd(),name=$('#bn').value.trim(),ph=$('#bp').value.replace(/\D/g,"").slice(-10);
+    if(k<1)return $('#err').textContent="Return date must be after the pickup date.";
+    if(name.length<2)return $('#err').textContent="Enter your full name.";
+    if(ph.length!==10)return $('#err').textContent="Enter a 10-digit phone number.";
+    const id="RK"+Math.floor(100000+Math.random()*900000),tt=k*(v.p+($('#ins').checked?250:0));
+    $('#dbody').innerHTML=`<div class="ok"><div class="big">✅</div><h3>Booking confirmed</h3>
+    <p>${name}, your ${v.n} is held for ${k} day${k>1?"s":""}.<br>Total ${inr(tt)}, plus a ${inr(v.dep)} refundable deposit, payable at pickup.</p>
+    <p><b>Booking ID: ${id}</b><br>We will call ${ph} to confirm the pickup point.</p></div>
+    <div class="acts"><button class="btn" id="done">Done</button></div>`;
+    $('#done').onclick=()=>$('#dlg').close()};
+  if(!$('#dlg').open)$('#dlg').showModal();
+}
+render();
+</script>
+</body>
+</html>
